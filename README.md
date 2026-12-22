@@ -1,7 +1,24 @@
 # Retail Energy P&L, Mark-to-Market & Settlement Reconciliation
 
-A small end-to-end model of a **100 MW retail electricity portfolio** in ERCOT.
-It takes hourly market prices and load, and produces the four artifacts a retail
+An end-to-end Python model of a **100 MW retail electricity portfolio** in ERCOT,
+built to reproduce the monthly cycle a retail energy portfolio analyst runs:
+daily P&L, mark-to-market, variance vs. budget, and settlement reconciliation.
+
+**Headline results (real ERCOT market data, 298 days, Feb–Dec 2026):**
+
+- P&L **+$7.6M on $32.9M revenue (~23% margin)** — spot ran well below the
+  $38/MWh budgeted supply cost
+- **9 of 11 months** flagged on the 5% P&L-variance branch; each flagged month
+  lists its top driver days
+- Settlement discrepancies **< $50** (well inside the $1,000 flag threshold)
+- Spot price range: median **$29.2/MWh**, min **-$18.1/MWh**, max **$903/MWh**
+  (Mar 23, 2026)
+
+![P&L dashboard](docs/pnl_dashboard.png)
+
+## What it produces
+
+The model takes hourly market prices and load, and produces the four artifacts a retail
 energy analyst produces every month:
 
 1. **Daily and monthly P&L** — fixed retail revenue vs. supply cost (hedged + spot).
@@ -137,4 +154,5 @@ fetch_data.py        pulls real ERCOT data from the Public API (free account)
 build_pnl.py         P&L, MTM, variance, reconciliation + dashboard
 data/                input data (synthetic bundled; real data git-ignored)
 outputs/             CSVs + dashboard (git-ignored)
+docs/                dashboard image embedded in this README
 ```
