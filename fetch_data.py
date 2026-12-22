@@ -4,13 +4,6 @@ The old OASIS v5 API (oasis-api.ercot.com) has been retired. ERCOT's current
 public data API is the "ERCOT Public API" served from
 https://api.ercot.com/api/public-reports, with data back to 2023-12-11.
 
-One-time setup (~5 minutes):
-    1. Create a free account: https://apiexplorer.ercot.com
-    2. Products page -> "Public API" -> Subscribe
-       (NOT the ESR API -- that one is for energy-storage data)
-    3. Profile page (top nav) -> Subscriptions -> Show -> copy the
-       "Primary key". That is your subscription key.
-
 Credentials (3 env vars):
     ERCOT_API_USERNAME      email of your ERCOT account
     ERCOT_API_PASSWORD      password of your ERCOT account
